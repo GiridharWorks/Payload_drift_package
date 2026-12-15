@@ -1,0 +1,24 @@
+name: Dart
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter pub get
+        working-directory: example
+      - run: dart format --output=none --set-exit-if-changed lib bin test example/lib
+      - run: dart analyze
+      - run: flutter test
+      - run: flutter test
+        working-directory: example
+      - run: dart run payload_drift check example/contract.json example/approved_sample.json
+      - run: flutter build web
+        working-directory: example
+
